@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="fixed w-full bg-white flex justify-between items-center gap-10 py-5 px-4 md:px-20 transition-all z-30 !bg-transparent">
+		<!-- nav toggle button -->
+		<button id="nav-toggle" class="flex gap-2 cursor-pointer z-50 group" aria-controls="navbar" aria-expanded="false">
+			<!-- utility class for header effect (not remove) -->
+			<i class="hidden rotate-45 -rotate-45 !bg-primary !text-primary overflow-hidden"></i>
+			<!-- utility class for header effect (not remove) -->
+			<span class="relative flex justify-center flex-col gap-2" id="nav-toggle-bars">
+				<span class="bg-white h-0.5 w-10 group-hover:rotate-90 group-hover:translate-y-2.5 transition-all duration-1000"></span>
+				<span class="bg-white h-0.5 w-8 group-hover:w-10 transition-all duration-1000"></span>
+				<span class="bg-white h-0.5 w-10 group-hover:-rotate-90 group-hover:-translate-y-2.5 transition-all duration-1000"></span>
+			</span>
+			<span class="hidden md:inline-block uppercase text-white transition-all">Menu</span>
+		</button>
+		
+		<!-- your logo here -->
+		<a href="/" class="z-50">
+			<img src="../assets/flab.jpeg" alt="WineEstate logo" class="w-52">
+		</a>
+
+		<!-- cta button -->
+		<a class="relative py-2 px-4 md:px-11 uppercase font-medium text-white border border-primary bg-white/10 cursor-pointer z-50 hover:scale-105 transition-all after:bg-black/10 after:absolute after:inset-0 after:scale-x-0 hover:after:scale-x-100 after:origin-center after:transition-[all_1s_cubic-bezier(.77,0,.175,1)] after:duration-500" href="/products" id="cta-button">
+			Shop
+		</a>
+
+		<!-- navigation menu -->
+		<div id="navbar" data-visible="false" class="fixed inset-0 bg-white pt-28 p-4 z-40 flex items-center opacity-0 translate-y-full origin-top transition-all">
+			<div class="container mx-auto h-[50em] max-h-[80vh] pb-10 md:pb-0 overflow-y-scroll grid md:grid-cols-2 md:justify-center items-center">
+				<!-- naviation -->
+				<nav class="pr-4 pb-4 md:py-16 md:px-11 font-primary text-center md:text-right border-b md:border-b-0 md:border-r border-primary h-full">
+					<ul class="flex flex-col justify-around h-full text-4xl md:text-5xl">
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/winery">Winery</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/vineyards">Vineyards</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/products">Wines</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/experiences">Experiences</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/blog">Blog</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/contact">Contact</a>
+						</li>
+					</ul>
+				</nav>
+				<!-- naviation -->
+				<nav class="md:py-16 md:px-11 text-center md:text-left font-primary">
+					<ul class="space-y-4 md:space-y-10 text-2xl md:text-3xl">
+						<li>
+							<a href="/" class="hover:text-primary hover:scale-105 transition-all">Home</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/single-vineyard">Vineyard page</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/single-product">Wine page</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/single-experience">Experience Page</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/single-post">Post Page</a>
+						</li>
+						<li>
+							<a class="hover:text-primary hover:scale-105 transition-all" href="/policy">Privacy Policy</a>
+						</li>
+						<li class="flex flex-row justify-center gap-2 font-sans text-base mt-4 pt-4 border-t border-primary md:border-t-0 md:justify-start">
+							<a href="#" class="uppercase font-light hover:text-primary active:text-primary">ITA</a>
+							<span>|</span>
+							<a href="#" class="uppercase font-light hover:text-primary">ENG</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</header>
+    <section class="relative h-screen flex justify-center items-center p-4 bg-primary/20 overflow-hidden">
+			<!-- video background -->
+			<video src="../assets/color-hero.mp4" class="absolute inset-0 h-screen min-w-full object-cover object-center z-0" autoplay="" muted="" loop=""></video>
+
+			<!-- your logo here -->
+			<img src="./assets/imgs/logo-v.svg" alt="WineEstate logo" class="w-72 z-10">
+			<!-- scroll down icons -->
+			<a href="#main" class="absolute bottom-6 flex flex-col text-2xl">
+				<i class="fa-light fa-angle-down text-white animate-scrolldown"></i>
+				<i class="fa-light fa-angle-down text-white animate-scrolldown animate-delay-500"></i>
+			</a>
+		</section>
+        <section id="main" class="min-h-screen p-4 flex flex-col justify-center items-center gap-10">
+
+        </section>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+            const header = document.querySelector('header');
+            const navToggleBars = document.getElementById('nav-toggle-bars');
+            const navToggle = document.querySelector('#nav-toggle > span.hidden');
+            const buttonHeader = document.getElementById('cta-button');
+            let lastScroll = 0;
+
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+                
+                // Verifica se o scroll é para baixo e se já passou do topo da página
+                if (currentScroll > lastScroll && currentScroll > 10) {
+
+                    header.classList.remove('!bg-transparent'); 
+                    header.classList.add('bg-white');
+                    Array.from(navToggleBars.children).forEach(toggleBar => {
+                        toggleBar.classList.add('!bg-primary', '!text-primary');
+                    });
+                    navToggle.classList.add('!text-primary');
+                    buttonHeader.classList.add('!text-primary');
+                } else if (currentScroll <= 10) {
+
+                    header.classList.add('!bg-transparent');
+                    header.classList.remove('bg-white');
+
+                    Array.from(navToggleBars.children).forEach(toggleBar => {
+                        toggleBar.classList.remove('!bg-primary', '!text-primary');
+                    });
+                    navToggle.classList.remove('!text-primary');
+                    buttonHeader.classList.remove('!text-primary');
+                }
+                
+                lastScroll = currentScroll;
+            });
+        });
+        </script>
+  </body>
+</html>
